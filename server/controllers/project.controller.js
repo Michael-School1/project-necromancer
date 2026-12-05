@@ -62,7 +62,8 @@ const list = async (req, res) => {
       ]
     }
 
-    const projects = await populateUsers(Project.find(filter)).sort({ createdAt: -1 })
+    // .lean() returns plain objects, which is faster for read-only lists
+    const projects = await populateUsers(Project.find(filter)).sort({ createdAt: -1 }).lean()
     return res.json(projects)
   } catch (err) {
     return res.status(400).json({ error: errorHandler.getErrorMessage(err) })
@@ -71,8 +72,8 @@ const list = async (req, res) => {
 
 const listMine = async (req, res) => {
   try {
-    const buried = await populateUsers(Project.find({ owner: req.auth._id })).sort({ createdAt: -1 })
-    const adopted = await populateUsers(Project.find({ adoptedBy: req.auth._id })).sort({ updatedAt: -1 })
+    const buried = await populateUsers(Project.find({ owner: req.auth._id })).sort({ createdAt: -1 }).lean()
+    const adopted = await populateUsers(Project.find({ adoptedBy: req.auth._id })).sort({ updatedAt: -1 }).lean()
     return res.json({ buried, adopted })
   } catch (err) {
     return res.status(400).json({ error: errorHandler.getErrorMessage(err) })

@@ -2,6 +2,8 @@
 
 **COMP229 – Team Undefined**
 
+**Live site:** https://project-necromancer.onrender.com
+
 Raise abandoned projects from the dead. Developers **bury** projects they gave up on, and other developers can **resurrect** them, finish them, and mark them **revived**.
 
 | Theme word | Meaning |
@@ -123,3 +125,33 @@ Production build: `npm run build` then `npm start` – Express serves the built 
   "epitaph": "It had 47 menus and no gameplay."
 }
 ```
+
+## Testing
+
+Run these from the `client` folder.
+
+| Command | What it does |
+|---|---|
+| `npm test` | Unit tests (Vitest + React Testing Library), including a snapshot test of the project card |
+| `npm run cy:open` | Opens Cypress to run the end-to-end tests by hand (needs `npm run dev` running) |
+| `npm run cy:run` | Runs all end-to-end tests and records a video to `cypress/videos` |
+| `npm run cy:live` | Runs the end-to-end tests against the live Render site |
+
+## Performance
+
+- Pages load only when opened (React `lazy` + `Suspense` code splitting).
+- Only the Latin Roboto font files are loaded.
+- Express compresses responses (gzip) and caches built files for a year.
+- The team logo was resized and compressed (27 KB to 7 KB).
+- MongoDB indexes on status, owner and adoptedBy speed up the Graveyard and My Projects queries.
+- Read-only list queries use `.lean()`, which skips building full Mongoose documents.
+
+## Deployment
+
+The app is deployed on Render as one web service, with the database on MongoDB Atlas.
+
+- Build command: `npm install && npm run build`
+- Start command: `npm start`
+- Environment variables: `MONGODB_URI`, `JWT_SECRET`, `CYPRESS_INSTALL_BINARY=0`
+
+Render redeploys automatically whenever `main` changes on GitHub.

@@ -1,0 +1,96 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ProjectCard > matches the saved snapshot 1`] = `
+<div
+  class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiCard-root css-1p2xuio-MuiPaper-root-MuiCard-root"
+  style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12); --Paper-overlay: linear-gradient(rgba(255, 255, 255, 0.051), rgba(255, 255, 255, 0.051));"
+>
+  <a
+    class="MuiButtonBase-root MuiCardActionArea-root css-ubfflj-MuiButtonBase-root-MuiCardActionArea-root"
+    data-discover="true"
+    href="/projects/project-1"
+    tabindex="0"
+  >
+    <span
+      class="MuiTypography-root MuiTypography-overline css-96g8r1-MuiTypography-root"
+    >
+      R.I.P.
+    </span>
+    <h3
+      class="MuiTypography-root MuiTypography-h6 css-gp84j-MuiTypography-root"
+    >
+      Space Shooter
+    </h3>
+    <div
+      class="MuiBox-root css-pv4jdr"
+    >
+      <div
+        class="MuiChip-root MuiChip-filled MuiChip-sizeSmall MuiChip-colorWarning MuiChip-filledWarning css-1vtjxjr-MuiChip-root"
+      >
+        <span
+          class="MuiChip-label MuiChip-labelSmall css-eccknh-MuiChip-label"
+        >
+          ⚡ Being Revived
+        </span>
+      </div>
+    </div>
+    <p
+      class="MuiTypography-root MuiTypography-body2 css-1b6ruvq-MuiTypography-root"
+    >
+      “
+      Just one more feature...
+      ”
+    </p>
+    <p
+      class="MuiTypography-root MuiTypography-body2 css-1u6tonb-MuiTypography-root"
+    >
+      A 2D arcade shooter with waves of enemies and boss fights.
+    </p>
+    <div
+      class="MuiStack-root css-e8qhx3-MuiStack-root"
+    >
+      <div
+        class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorInfo MuiChip-outlinedInfo css-1tnie12-MuiChip-root"
+      >
+        <span
+          class="MuiChip-label MuiChip-labelSmall css-19m61dl-MuiChip-label"
+        >
+          Unity
+        </span>
+      </div>
+      <div
+        class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall MuiChip-colorInfo MuiChip-outlinedInfo css-1tnie12-MuiChip-root"
+      >
+        <span
+          class="MuiChip-label MuiChip-labelSmall css-19m61dl-MuiChip-label"
+        >
+          C#
+        </span>
+      </div>
+    </div>
+    <div
+      class="MuiBox-root css-1yza97j"
+    >
+      <span>
+        Died of: 
+        Scope creep
+      </span>
+      <span>
+        🕯️ 
+        3
+      </span>
+    </div>
+    <span
+      class="MuiTypography-root MuiTypography-caption css-130cdus-MuiTypography-root"
+    >
+      Buried by 
+      Michael
+       · 
+      Nov 20, 2026
+    </span>
+    <span
+      class="MuiCardActionArea-focusHighlight css-1h5un5t-MuiCardActionArea-focusHighlight"
+    />
+  </a>
+</div>
+`;

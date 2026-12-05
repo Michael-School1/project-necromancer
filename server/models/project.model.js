@@ -80,4 +80,9 @@ const ProjectSchema = new mongoose.Schema(
   { timestamps: true }
 )
 
+// Indexes so the graveyard and My Projects queries don't scan every project
+ProjectSchema.index({ status: 1, createdAt: -1 })
+ProjectSchema.index({ owner: 1, createdAt: -1 })
+ProjectSchema.index({ adoptedBy: 1, updatedAt: -1 })
+
 export default mongoose.model('Project', ProjectSchema)
