@@ -7,7 +7,12 @@
     "dev": "concurrently --names \"CLIENT,SERVER\" --prefix-colors \"cyan,green\" \"vite\" \"nodemon --watch ../server --watch ../config --watch ../server.js ../server.js\"",
     "client": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:live": "cypress run --config baseUrl=https://project-necromancer.onrender.com"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -20,13 +25,20 @@
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "concurrently": "^9.2.1",
+    "cypress": "^16.5.0",
+    "jsdom": "^31.0.1",
     "nodemon": "^3.1.10",
     "typescript": "~6.0.2",
-    "vite": "^8.3.0"
+    "vite": "^8.3.0",
+    "vitest": "^5.1.2"
   }
 }
