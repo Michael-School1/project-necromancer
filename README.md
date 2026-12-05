@@ -14,7 +14,10 @@ Raise abandoned projects from the dead. Developers **bury** projects they gave u
 
 ## Tech
 
-Node.js, Express, MongoDB (Mongoose), JWT authentication. MVC structure:
+**Back end:** Node.js, Express, MongoDB (Mongoose), JWT authentication.
+**Front end (Release 2):** React 19 + Vite + TypeScript, Material UI, React Router, React Hook Form.
+
+MVC structure:
 
 ```
 server.js              Starts Express and connects to MongoDB
@@ -24,7 +27,21 @@ server/models/         User and Project models
 server/controllers/    Auth, user and project logic
 server/routes/         REST API routes
 server/helpers/        Database error messages
+client/                React front end (pages, components, API calls)
 ```
+
+### Front-end pages
+
+| Page | Route | Notes |
+|---|---|---|
+| Home | `/` | Logo, site name, project counts, latest projects |
+| Graveyard | `/graveyard` | All projects with status tabs, search, tech and cause filters |
+| Project | `/projects/:id` | Details, pay respects, resurrect, abandon, mark revived, edit/delete (owner) |
+| Bury a Project | `/bury` | Create (signed in) |
+| Edit Project | `/projects/:id/edit` | Update (owner) |
+| My Projects | `/my-projects` | Projects I buried / projects I'm reviving |
+| My Profile | `/profile` | Read, update and delete my account |
+| Sign In / Sign Up | `/signin`, `/signup` | |
 
 ## Setup
 
@@ -34,10 +51,13 @@ server/helpers/        Database error messages
 
 ```bash
 npm install
-npm run dev
+npm install --prefix client
+npm run dev --prefix client
 ```
 
-The server runs on http://localhost:3000.
+This starts the API on http://localhost:3000 and the React site on http://localhost:5173 (Vite forwards `/api` and `/auth` to the API).
+
+Production build: `npm run build` then `npm start` – Express serves the built React app from `client/dist`.
 
 ## REST API
 

@@ -1,5 +1,6 @@
 import extend from 'lodash/extend.js'
 import User from '../models/user.model.js'
+import Project from '../models/project.model.js'
 import errorHandler from '../helpers/dbErrorHandler.js'
 
 const create = async (req, res) => {
@@ -61,6 +62,12 @@ const update = async (req, res) => {
 const remove = async (req, res) => {
   try {
     const deletedUser = req.profile
+    // Remove the projects this user buried, and send any project they were reviving back to the graveyard
+    await Project.deleteMany({ owner: deletedUser._id })
+    await Project.updateMany(
+      { adoptedBy: deletedUser._id, status: 'Being Revived' },
+      { $set: { status: 'Dead', adoptedBy: null } }
+    )
     await deletedUser.deleteOne()
     return res.json({ message: 'User successfully deleted!', user: deletedUser })
   } catch (err) {
